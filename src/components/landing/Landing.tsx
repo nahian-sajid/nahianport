@@ -5,7 +5,6 @@ import { Nav } from "@/components/Shell";
 import { projects } from "@/content/projects";
 import { links } from "@/content/site";
 
-const VIDEO = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260725_114042_d2ed2a89-f2fa-449b-9609-da456344257b.mp4";
 const chips: [string, string, string][] = [
   ["App Store", "live", "/projects/vug-social"],
   ["ASL", "2-way", "/projects/portable-english-asl-translator"],
@@ -13,10 +12,10 @@ const chips: [string, string, string][] = [
 ];
 const playable = projects.filter((p) => p.demo || p.links?.some((l) => l.href.includes("github.io/nahian-sajid/"))).length;
 
-export default function Landing({ video = false }: { video?: boolean }) {
+export default function Landing() {
   return (
     <main className="land">
-      {video ? <video className="land__video" src={VIDEO} autoPlay muted loop playsInline /> : <Portrait />}
+      <Portrait />
       <div className="land__ui">
         <Nav />
         <div className="land__meta">

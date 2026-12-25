@@ -126,7 +126,6 @@ body > .nav, main ~ .nav { padding-inline: var(--edge); }
 
 /* Landing: one locked screen */
 .land { position: relative; height: 100svh; width: 100%; overflow: hidden; background: #000; color: #fff; }
-.land__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .land__portrait { position: absolute; left: 50%; bottom: 0; height: 70%; aspect-ratio: 992 / 1056; transform: translateX(-50%); }
 .land__portrait > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .land__portrait canvas { opacity: 0; }
@@ -185,7 +184,7 @@ body > .nav, main ~ .nav { padding-inline: var(--edge); }
 }
 @media (min-width: 768px) { .land__ui { padding-inline: 40px; } .land__title { font-size: 20px; } .land__title .font-pixel { font-size: 30px; line-height: 1.2; } .land h1 { font-size: 48px; } }
 @media (min-width: 1024px) {
-  .land__video { transform: scale(1.2); } .land__ui { padding-inline: 56px; }
+  .land__ui { padding-inline: 56px; }
   .land__meta { grid-template-columns: repeat(4, 1fr); gap: 32px; } .land__meta > :nth-child(even) { text-align: left; }
   .land__row { grid-template-columns: 1fr 1fr; } .land h1 { font-size: 60px; } .land__chips { align-self: flex-end; } .land__play { align-self: flex-end; flex-direction: row-reverse; text-align: right; }
 }

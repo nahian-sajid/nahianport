@@ -39,12 +39,6 @@ export const experience = [
     where: "Tekarra Project Services, Calgary",
     text: "Tested data collection across field devices, supported PLC and SCADA systems for oil, gas and water treatment, and tested vision models that spot defects.",
   },
-  {
-    when: "2022 to 2024",
-    role: "Security supervisor",
-    where: "Regent Protection Services",
-    text: "Led a team of 20, and diagnosed and repaired surveillance systems.",
-  },
 ];
 
 export const skills = [
