@@ -83,21 +83,22 @@ void main() {
   vec3 toLight = uLight - home;
   float lit = max(dot(n, normalize(toLight)), 0.) / (1. + dot(toLight, toLight) * .3);
   float key = max(dot(n, normalize(vec3(-.5, .5, .8))), 0.);
-  float tone = pow(aTone, 1.35) * 1.15;
-  float l = tone * (.8 + key * .4 + lit * 1.5) + lit * .08;
-  l *= mix(1., .55, lens) * (.7 + r2 * .6);
+  // Tone carries the likeness, so the light only tints it.
+  float l = aTone * (.92 + key * .2 + lit * .85);
+  l *= mix(mix(.3, 1., smoothstep(.02, .42, (mat3(viewMatrix) * n).z)), 1., glass);
+  l *= mix(1., .55, lens) * (.88 + r2 * .24);
   float glint = (1. - smoothstep(0., .09, abs(position.x - uGlint))) * glass;
   l += glint * 1.2 + wave * .9;
   float band = home.y - home.x * .5 - uShine;
   float shine = exp(-band * band * 4.);
-  l += shine * tone * 1.6;
+  l += shine * aTone * 1.2;
 
   vColor = mix(uInk, uCream, clamp(shine * .6 + lit, 0., 1.));
   vColor = mix(vColor, uBlue, max(lens * .7, glint * .7)) * l;
   vAlpha = mix(.75, 1., e) * mix(1., g, glass) * (1. - s * .85);
   vec4 mv = viewMatrix * vec4(pos, 1.);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = uSize * (.5 + r2 * r2 * 1.1) * (1. + shine * .5 + wave * .7) / -mv.z;
+  gl_PointSize = uSize * (.82 + r2 * .36) * (1. + shine * .5 + wave * .7) / -mv.z;
 }`;
 const DOT_FRAG = /* glsl */ `
 varying vec3 vColor; varying float vAlpha;
@@ -231,7 +232,7 @@ export function mount(root: HTMLElement, url: string) {
       camera.lookAt(0, TARGET_Y, 0);
       camera.updateProjectionMatrix();
       u.uRingRadius.value = (92 * 2 * distance * TAN15) / h;
-      u.uSize.value = 23 * dpr;
+      u.uSize.value = 17 * dpr;
       light.uSize.value = 240 * dpr;
       dust.uSize.value = 22 * dpr;
       draw();
@@ -298,7 +299,7 @@ export function mount(root: HTMLElement, url: string) {
       u.uWaveAge.value += dt;
       u.uGlasses.value += Math.sign(+glasses - u.uGlasses.value) * Math.min(dt / 0.9, Math.abs(+glasses - u.uGlasses.value));
       u.uScatter.value = Math.min(1, Math.max(0, scrollY / root.clientHeight));
-      const look = pointer ? [0.34 * pointer.x, 0.14 * pointer.y] : [0.24 * Math.sin(0.45 * t), 0.08 * Math.cos(0.33 * t)];
+      const look = pointer ? [0.21 * pointer.x, 0.1 * pointer.y] : [0.17 * Math.sin(0.45 * t), 0.06 * Math.cos(0.33 * t)];
       head.x += (look[0] - head.x) * ease(pointer ? 3 : 1.5);
       head.y += (look[1] - head.y) * ease(pointer ? 3 : 1.5);
       u.uHead.value.set(head.x, -head.y);
