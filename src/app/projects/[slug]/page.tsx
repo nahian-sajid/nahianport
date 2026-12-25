@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Contact, Nav } from "@/components/Shell";
 import { Picture } from "@/components/Picture";
+import Demo from "@/components/demos";
 import { bySlug, projects } from "@/content/projects";
 
 type Props = { params: { slug: string } };
@@ -20,7 +21,7 @@ export default function ProjectPage({ params }: Props) {
   const p = bySlug(params.slug);
   if (!p) notFound();
   const next = pages[(pages.indexOf(p) + 1) % pages.length];
-  const cover = p.steps ? undefined : p.cover;
+  const cover = p.steps || p.demo ? undefined : p.cover;
 
   return (
     <>
@@ -36,6 +37,8 @@ export default function ProjectPage({ params }: Props) {
             </p>
           )}
         </header>
+
+        {p.demo && <div className="project__demo"><Demo name={p.demo} /></div>}
 
         {cover && (
           <div className={`project__cover project__cover--${cover.length}`}>

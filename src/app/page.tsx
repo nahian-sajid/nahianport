@@ -3,6 +3,7 @@ import Link from "next/link";
 import Hero from "./hero/Hero";
 import { Contact, Nav } from "@/components/Shell";
 import { Picture } from "@/components/Picture";
+import Demo from "@/components/demos";
 import ProjectList from "@/components/ProjectList";
 import { projects } from "@/content/projects";
 import { builds, experience, facts, links, skills } from "@/content/site";
@@ -48,9 +49,11 @@ export default function Home() {
           <h2>Selected work</h2>
           {projects.filter((p) => p.featured).map((p) => (
             <article className="feature" key={p.title}>
-              <Link className={`feature__media feature__media--${p.cover!.length}`} href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden="true">
-                {p.cover!.map((m) => <Picture key={m.src} media={m} sizes="(max-width: 900px) 92vw, 60vw" />)}
-              </Link>
+              {p.demo ? <Demo name={p.demo} /> : (
+                <Link className="feature__media" href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden="true">
+                  {p.cover!.map((m) => <Picture key={m.src} media={m} sizes="(max-width: 900px) 92vw, 60vw" />)}
+                </Link>
+              )}
               <div className="feature__text">
                 <p className="meta">{p.kind}, {p.year}</p>
                 <h3><Link href={`/projects/${p.slug}`}>{p.title}</Link></h3>
@@ -62,6 +65,21 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </section>
+
+        <section className="sheet" id="lab">
+          <div className="wrap">
+            <div className="lab__head">
+              <h2>A chip that&apos;s wrong on purpose</h2>
+              <p>
+                Neural networks multiply all day and can live with small errors, so my team built a multiplier that
+                skips the digits that matter least. Drag across the picture to compare it with exact math, then remove
+                more columns and see when it falls apart.
+              </p>
+            </div>
+            <Demo name="lab" />
+            <Link className="button" href="/projects/approximate-radix-4-booth-multiplier">Read how it works</Link>
+          </div>
         </section>
 
         <section className="wrap all" id="projects">

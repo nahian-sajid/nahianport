@@ -13,9 +13,9 @@ export default function Hero() {
   useEffect(() => {
     let dead = false;
     let stop = () => {};
-    import("./bust")
+    import("./portrait")
       .then((m) => {
-        if (!dead) stop = m.mount(root.current!, "/hero/bust.glb");
+        if (!dead) stop = m.mount(root.current!, "/hero/nahian.bin");
       })
       .catch(() => {
         if (root.current) root.current.dataset.phase = "failed";
@@ -36,10 +36,14 @@ export default function Hero() {
         <span className="hero__counter" data-counter>000</span>
         <span className="hero__label" data-label>66,000 dots</span>
       </div>
-      <h1 className="hero__name">Nahian Sajid</h1>
-      <p className="hero__tagline">Builds software that listens, sees and answers</p>
-      <p className="hero__hint" aria-hidden="true">Move the light</p>
-      <a className="hero__pill" href="#work">See my work ↓</a>
+      <h1 className="hero__name"><span>Nahian</span> <span>Sajid</span></h1>
+      <div className="hero__foot">
+        <p className="hero__tagline">I build software that listens, sees and answers.</p>
+        <p className="hero__actions">
+          <a className="button" href="#work">See my work</a>
+          <button className="button button--quiet" type="button" aria-pressed="false" data-glasses>Put on the glasses</button>
+        </p>
+      </div>
     </section>
   );
 }

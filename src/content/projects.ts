@@ -8,6 +8,8 @@ export type Project = {
   summary: string;
   tech: string[];
   featured?: boolean;
+  demo?: "call" | "device" | "lab" | "bottling" | "monitor"; // the interactive part
+  play?: Link; // opens a full interactive page
   cover?: Media[];
   links?: Link[];
   lede?: string;
@@ -34,6 +36,7 @@ export const projects: Project[] = [
     kind: "AI voice and chat",
     year: "2026",
     featured: true,
+    demo: "call",
     summary: "An AI receptionist for local businesses. It answers when they can't, takes the message and tells the owner right away.",
     tech: ["Node.js", "Express", "WebSockets", "Claude API", "Raspberry Pi"],
     cover: [{ src: "/projects/hiantra/receptionist.webp", alt: "Hiantra Receptionist demo page with a sample call for a hair salon", w: 1264, h: 790 }],
@@ -107,6 +110,7 @@ export const projects: Project[] = [
     kind: "Assistive technology",
     year: "2025 to 2026",
     featured: true,
+    demo: "device",
     summary: "A handheld device that translates both ways between English and sign language, with no internet. Our capstone project.",
     tech: ["Python", "Raspberry Pi", "MediaPipe", "VOSK", "TensorFlow"],
     cover: [
@@ -145,12 +149,12 @@ export const projects: Project[] = [
     title: "Approximate Booth Multiplier",
     kind: "Chip design",
     year: "2025",
+    demo: "lab",
     summary: "An 8-bit multiplier for neural networks that gives up a little accuracy to save area and power.",
     tech: ["Verilog", "Quartus Prime", "QuestaSim", "Python"],
     links: [
       { label: "GitHub", href: "https://github.com/nahian-sajid/multiplexerbooth" },
       { label: "Report (PDF)", href: "/projects/booth-multiplier/Approximate-Radix-4-Booth-Multiplier.pdf" },
-      { label: "Run your own numbers", href: "https://github.com/nahian-sajid" },
     ],
     lede: "An 8-bit radix-4 Booth multiplier in Verilog. It approximates the lowest bits of the result, where neural networks barely notice.",
     overview: {
@@ -178,7 +182,7 @@ export const projects: Project[] = [
     kind: "Mobile app",
     year: "2025",
     summary: "Point your phone at a dashboard light and it explains what's wrong. It also remembers where you parked.",
-    tech: ["React Native", "Expo", "Firebase", "TensorFlow", "Google Cloud", "Jest"],
+    tech: ["React Native", "Expo", "Google Cloud", "Jest"],
     cover: [carcare("symbols-flow.png", "Warning light list and details in CarCare", 754, 720)],
     links: [
       { label: "Try it in your browser", href: `${PAGES}/carcare/` },
@@ -253,18 +257,45 @@ export const projects: Project[] = [
     links: [{ label: "Try it", href: `${PAGES}/testbench/` }],
   },
   {
+    slug: "robotic-bottling-line",
     title: "Robotic Bottling Line",
     kind: "FPGA control",
     year: "2025",
+    demo: "bottling",
     summary: "FPGA control for a robotic arm and conveyors, with safety interlocks and a camera that rejects bad bottles.",
     tech: ["SystemVerilog", "OpenCV", "FPGA"],
+    lede: "Control logic for a bottling line, written in hardware. It moves, fills, inspects and sorts, and it stops safely when something goes wrong.",
+    overview: {
+      title: "Stopping is the important part.",
+      text: "Anyone can make a machine run. The harder job is making sure it stops for the right reasons and doesn't start again by surprise. Each step is a state, and every state can only move on when its conditions are met.",
+    },
+    highlights: [
+      "State machines run the conveyors and the robotic arm.",
+      "Interlocks hold the line whenever a safety condition isn't met.",
+      "A watchdog stops everything if a heartbeat goes missing.",
+      "A fault register remembers what went wrong until someone resets it.",
+      "An edge AI camera check sorts out the bad bottles.",
+    ],
   },
   {
+    slug: "industrial-asset-monitoring",
     title: "Industrial Asset Monitoring",
     kind: "Digital twin",
     year: "2025",
+    demo: "monitor",
     summary: "Streams sensor data from equipment and spots unusual behaviour before something breaks.",
     tech: ["Python", "MQTT", "TensorFlow", "Docker"],
+    lede: "A live digital copy of a machine. It learns what normal looks like, then speaks up when the readings stop matching.",
+    overview: {
+      title: "A fixed limit is too late.",
+      text: "Most alarms go off when a reading crosses a line, and by then the damage is often done. Watching for behaviour that's unusual for this particular machine gives you time to plan the repair.",
+    },
+    highlights: [
+      "Sensor readings stream in live over MQTT.",
+      "TensorFlow anomaly detection flags readings that don't fit.",
+      "The digital twin mirrors the state of the equipment.",
+      "Built for predictive maintenance, and packaged with Docker.",
+    ],
   },
 ];
 

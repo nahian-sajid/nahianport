@@ -7,6 +7,9 @@ const mono = localFont({ src: "../fonts/GeistMono.woff2", weight: "100 900", var
 const serif = localFont({ src: "../fonts/InstrumentSerif.woff2", weight: "400", variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nahianport-nahnay-s-projects.vercel.app"),
+  openGraph: { type: "website", siteName: "Nahian Sajid", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image" },
   title: { default: "Nahian Sajid, computer engineer", template: "%s | Nahian Sajid" },
   description:
     "Nahian Sajid is a computer engineer in Calgary and the founder of Hiantra. AI agents, mobile apps, embedded devices and chip design.",
