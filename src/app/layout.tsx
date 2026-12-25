@@ -1,33 +1,23 @@
-import type { Metadata } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const headingFont = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-heading",
-});
-
-const bodyFont = Manrope({
-  subsets: ["latin"],
-  variable: "--font-body",
-});
+const sans = localFont({ src: "../fonts/Geist.woff2", weight: "100 900", variable: "--font-sans", display: "swap" });
+const mono = localFont({ src: "../fonts/GeistMono.woff2", weight: "100 900", variable: "--font-mono", display: "swap" });
+const serif = localFont({ src: "../fonts/InstrumentSerif.woff2", weight: "400", variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Nahian Sajid | Computer Engineering Portfolio",
+  title: { default: "Nahian Sajid, computer engineer", template: "%s | Nahian Sajid" },
   description:
-    "Portfolio site for Nahian Sajid, a University of Saskatchewan computer engineering alumnus in Canada focused on AI, embedded systems, mobile development, and practical software engineering.",
+    "Nahian Sajid is a computer engineer in Calgary and the founder of Hiantra. AI agents, mobile apps, embedded devices and chip design.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#0f110d" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${headingFont.variable} ${bodyFont.variable}`}>
-        {children}
-      </body>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
