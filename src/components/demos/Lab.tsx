@@ -40,7 +40,7 @@ export default function Lab() {
       const d = g.getImageData(0, 0, N, N).data;
       setImg(Uint8Array.from({ length: N * N }, (_, p) => d[p * 4] >> 1));
     };
-    i.src = "/media/board.png";
+    i.src = "/media/rocket.png";
   }, []);
 
   const exact = useMemo(() => img && filter(img, name, table(0).out), [img, name]);
@@ -71,7 +71,7 @@ export default function Lab() {
   return (
     <div className="demo lab">
       <div className="lab__view" style={{ "--split": `${split}%` } as React.CSSProperties}>
-        <canvas ref={canvas} width={N} height={N} role="img" aria-label={`A photo of a circuit board after a ${name.toLowerCase()} filter. Exact on the left, approximate on the right.`} />
+        <canvas ref={canvas} width={N} height={N} role="img" aria-label={`A photo of a rocket on its launch pad after a ${name.toLowerCase()} filter. Exact on the left, approximate on the right.`} />
         <span className="lab__tag">Exact</span>
         <span className="lab__tag lab__tag--right">Our chip</span>
         <i aria-hidden="true" />
