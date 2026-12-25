@@ -69,28 +69,28 @@ export default function Bottling() {
       const lift = Math.sin(b.out * Math.PI) * 60;
       const x = b.x + b.out * 110;
       const y = 250 - lift + (b.out > 0 && b.bad ? b.out * 95 : 0);
-      g.strokeStyle = "#f0e5c8";
+      g.strokeStyle = "#ffffff";
       g.lineWidth = 3;
       const shape = () => { g.beginPath(); g.moveTo(x - 9, y - 104); g.lineTo(x - 9, y - 84); g.quadraticCurveTo(x - 24, y - 76, x - 24, y - 60); g.lineTo(x - 24, y); g.lineTo(x + 24, y); g.lineTo(x + 24, y - 60); g.quadraticCurveTo(x + 24, y - 76, x + 9, y - 84); g.lineTo(x + 9, y - 104); };
-      g.save(); shape(); g.clip(); g.fillStyle = b.bad ? "#d9995a" : "#7fa8a3"; g.fillRect(x - 24, y - b.fill * 100, 48, 100); g.restore();
+      g.save(); shape(); g.clip(); g.fillStyle = b.bad ? "#ef4444" : "#8a8a8a"; g.fillRect(x - 24, y - b.fill * 100, 48, 100); g.restore();
       shape(); g.stroke();
     };
     const draw = () => {
       g.clearRect(0, 0, 960, 400);
-      g.fillStyle = "#2a2f24"; g.fillRect(40, 252, 800, 26);
-      g.strokeStyle = "#59614c"; g.lineWidth = 3;
+      g.fillStyle = "#1c1c1c"; g.fillRect(40, 252, 800, 26);
+      g.strokeStyle = "#4a4a4a"; g.lineWidth = 3;
       for (let x = 40 + (belt % 40); x < 840; x += 40) { g.beginPath(); g.moveTo(x, 254); g.lineTo(x - 12, 276); g.stroke(); }
-      const live = (s: State) => (state === s ? "#f0e5c8" : "#6d765d");
+      const live = (s: State) => (state === s ? "#ffffff" : "#6b6b6b");
       g.lineWidth = 4;
       g.strokeStyle = live("Fill"); g.strokeRect(FILL - 34, 30, 68, 60); g.beginPath(); g.moveTo(FILL, 90); g.lineTo(FILL, 128); g.stroke();
       g.strokeStyle = live("Inspect"); g.strokeRect(CAMERA - 32, 40, 64, 44); g.beginPath(); g.arc(CAMERA, 62, 12, 0, 7); g.stroke();
-      if (state === "Inspect") { const b = bottles.find((q) => Math.abs(q.x - CAMERA) < 5); if (b) { g.strokeStyle = b.bad ? "#e98a6b" : "#a9cf9a"; g.strokeRect(CAMERA - 40, 136, 80, 122); } }
+      if (state === "Inspect") { const b = bottles.find((q) => Math.abs(q.x - CAMERA) < 5); if (b) { g.strokeStyle = b.bad ? "#ef4444" : "#ffffff"; g.strokeRect(CAMERA - 40, 136, 80, 122); } }
       const held = bottles.find((b) => b.out > 0);
       const hx = held ? held.x + held.out * 110 : ARM + 40;
       const hy = held ? 142 - Math.sin(held.out * Math.PI) * 60 + (held.bad ? held.out * 95 : 0) : 96;
       g.strokeStyle = live("Pick"); g.lineWidth = 9; g.lineCap = g.lineJoin = "round"; g.beginPath(); g.moveTo(890, 26); g.lineTo((890 + hx) / 2 + 34, Math.min(hy, 90) + 6); g.lineTo(hx, hy); g.stroke(); g.lineCap = "butt";
       bottles.forEach(bottle);
-      g.font = "400 21px Geist, sans-serif"; g.textAlign = "center"; g.fillStyle = "#a7b091";
+      g.font = "400 21px Inter, sans-serif"; g.textAlign = "center"; g.fillStyle = "#b0b0b0";
       [["Fill", FILL], ["Camera", CAMERA], ["Robot arm", ARM]].forEach(([s, x]) => g.fillText(s as string, x as number, 312));
       g.fillText("Good", 850, 312); g.fillText("Rejected", 850, 384);
       const key = [state, latched.current, good, bad].join();

@@ -63,7 +63,7 @@ export default function Lab() {
     for (let p = 0; p < N * N; p++) {
       const left = p % N < edge;
       const v = (left ? exact : chip.px)[p] / 255;
-      d.data.set([24 + v * 216, 27 + v * 202, 22 + v * 178, 255], p * 4);
+      d.data.set([v * 255, v * 255, v * 255, 255], p * 4);
     }
     g.putImageData(d, 0, 0);
   }, [exact, chip, split]);
