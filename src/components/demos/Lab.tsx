@@ -71,7 +71,7 @@ export default function Lab() {
   return (
     <div className="demo lab">
       <div className="lab__view" style={{ "--split": `${split}%` } as React.CSSProperties}>
-        <canvas ref={canvas} width={N} height={N} role="img" aria-label={`A photo of a rocket on its launch pad after a ${name.toLowerCase()} filter. Exact on the left, approximate on the right.`} />
+        <canvas ref={canvas} width={N} height={N} role="img" aria-label={`A photo of a rocket on its launch pad with the ${name.toLowerCase()} filter. Exact on the left, approximate on the right.`} />
         <span className="lab__tag">Exact</span>
         <span className="lab__tag lab__tag--right">Our chip</span>
         <i aria-hidden="true" />

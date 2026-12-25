@@ -319,3 +319,4 @@ body > .nav, main ~ .nav { padding-inline: var(--edge); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media (min-width: 1024px) { .land__play p { max-width: 250px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .land__portrait { left: 60%; height: min(70%, 54vw); } .land h1 { font-size: 48px; } }
